@@ -111,6 +111,46 @@
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     border: 1px solid var(--nur-border);
   }
+  /* Panel glassmorphism premium khusus Simulator Masjid 3D (terbaca di pencahayaan siang maupun malam). */
+  .sim-glass {
+    background: linear-gradient(155deg, rgb(18 24 31 / 0.72) 0%, rgb(13 20 26 / 0.64) 100%);
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    border: 1px solid rgb(232 214 165 / 0.18);
+    box-shadow: 0 1px 0 rgb(255 248 232 / 0.08) inset, 0 16px 38px -18px rgb(0 0 0 / 0.6);
+  }
+  .sim-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgb(212 178 106 / 0.25), rgb(232 214 165 / 0.52), rgb(212 178 106 / 0.25));
+    outline: none;
+  }
+  .sim-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #f3e4bc 0%, #c9a154 100%);
+    border: 2px solid #141a21;
+    box-shadow: 0 0 0 2px rgb(212 178 106 / 0.35);
+    cursor: pointer;
+    transition: transform 160ms ease;
+  }
+  .sim-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+  .sim-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #f3e4bc 0%, #c9a154 100%);
+    border: 2px solid #141a21;
+    box-shadow: 0 0 0 2px rgb(212 178 106 / 0.35);
+    cursor: pointer;
+  }
   .nur-surface {
     background: var(--nur-surface);
     border: 1px solid var(--nur-border);

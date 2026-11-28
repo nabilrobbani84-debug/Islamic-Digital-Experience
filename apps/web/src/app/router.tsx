@@ -15,6 +15,7 @@ export const routes: RouteObject[] = [
     hydrateFallbackElement: <PageLoader />,
     children: [
       { index: true, lazy: page(() => import("@/features/home/LandingPage")) },
+      { path: "simulator", lazy: page(() => import("@/features/simulator/MosqueSimulatorPage")) },
       {
         element: <AuthLayout />,
         children: [

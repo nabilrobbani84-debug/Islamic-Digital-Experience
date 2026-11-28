@@ -37,7 +37,7 @@ export default defineConfig(({ mode }) => {
           globPatterns: ["**/*.{js,css,html,svg,woff2}"],
           // Engine 3D tidak di-precache agar perangkat fallback 2D tidak mengunduhnya;
           // chunk ini di-cache saat pertama kali dipakai (runtime caching di bawah).
-          globIgnores: ["**/assets/three-*.js", "**/assets/*Scene*-*.js", "**/assets/Quran3DExperience-*.js", "**/assets/QiblaCompass3D-*.js", "**/assets/GeometricHalo-*.js", "**/assets/IslamicPortal-*.js"],
+          globIgnores: ["**/assets/three-*.js", "**/assets/*Scene*-*.js", "**/assets/MosqueSimulatorScene-*.js", "**/assets/Quran3DExperience-*.js", "**/assets/QiblaCompass3D-*.js", "**/assets/GeometricHalo-*.js", "**/assets/IslamicPortal-*.js"],
           maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           navigateFallback: "/index.html",
           // Jangan pernah menyajikan respons API (termasuk auth) dari cache service worker.

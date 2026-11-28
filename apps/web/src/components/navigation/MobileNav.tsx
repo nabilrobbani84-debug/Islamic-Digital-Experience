@@ -1,6 +1,6 @@
 import { NavLink } from "react-router";
 import { motion } from "framer-motion";
-import { Calculator, CalendarDays, Compass, Ellipsis, Hand, ScrollText, Settings, Shield, Star, User } from "lucide-react";
+import { Calculator, CalendarDays, Compass, Ellipsis, Hand, Landmark, ScrollText, Settings, Shield, Star, User } from "lucide-react";
 import { MOBILE_NAV } from "@/app/navigation";
 import { Dialog } from "@/components/ui/Dialog";
 import { useUi } from "@/stores/ui";
@@ -8,6 +8,7 @@ import { useAuth, can } from "@/stores/auth";
 import { cn } from "@/lib/cn";
 
 const MORE_LINKS = [
+  { to: "/simulator", label: "Masjid 3D", icon: Landmark },
   { to: "/qibla", label: "Kiblat", icon: Compass },
   { to: "/calendar", label: "Kalender", icon: CalendarDays },
   { to: "/zakat", label: "Zakat", icon: Calculator },

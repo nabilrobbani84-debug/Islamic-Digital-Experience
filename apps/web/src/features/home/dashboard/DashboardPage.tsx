@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { useLiveQuery } from "dexie-react-hooks";
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, Calculator, CalendarDays, Clock, Compass, Hand, MapPin, ScrollText, Sparkles, Star } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, CalendarDays, Clock, Compass, Hand, Landmark, MapPin, ScrollText, Sparkles } from "lucide-react";
 import { toHijri, HIJRI_MONTH_NAMES, todayInTimeZone } from "@nur/islamic-calculations";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Badge, ProgressBar, ProgressRing } from "@/components/ui/misc";
@@ -18,6 +18,7 @@ import { DailyInspiration } from "./DailyInspiration";
 import { cn } from "@/lib/cn";
 
 const QUICK_ACCESS = [
+  { to: "/simulator", label: "Masjid 3D", icon: Landmark },
   { to: "/quran", label: "Al-Qur'an", icon: BookOpen },
   { to: "/prayer", label: "Waktu Sholat", icon: Clock },
   { to: "/qibla", label: "Kiblat", icon: Compass },
@@ -25,7 +26,6 @@ const QUICK_ACCESS = [
   { to: "/duas", label: "Doa", icon: Hand },
   { to: "/calendar", label: "Kalender Hijriah", icon: CalendarDays },
   { to: "/zakat", label: "Kalkulator Zakat", icon: Calculator },
-  { to: "/asmaul-husna", label: "Asmaul Husna", icon: Star },
 ] as const;
 
 const DAILY_VERSE_TARGET = 20;

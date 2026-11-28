@@ -1,36 +1,32 @@
 import { expect, expectNoHorizontalOverflow, test } from "./fixtures";
 
-test.describe("Landing immersive", () => {
-  test("menampilkan hero, CTA, dan sticky scroll tanpa overflow", async ({ page }) => {
+test.describe("Simulator Masjid 3D (Landing Utama)", () => {
+  test("menampilkan simulator masjid penuh layar, navigasi, dan kontrol waktu sholat tanpa overflow", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: /Your Spiritual Journey, Reimagined/ })).toBeVisible();
-    await expect(page.getByText("Explore the beauty of Islam through a more meaningful digital experience.")).toBeVisible();
-    await expect(page.getByRole("link", { name: /Explore NUR/ })).toBeVisible();
-    // Scene 3D (canvas) atau fallback 2D harus tampil.
+    await expect(page.getByRole("heading", { level: 1, name: /NUR/ })).toBeVisible();
     await expect(page.locator("[data-scene-mode]").first()).toBeVisible();
+    await expect(page.getByRole("button", { name: /Subuh/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Dzuhur/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Isya/ })).toBeVisible();
     await expectNoHorizontalOverflow(page);
 
-    // Scroll sinematik: bab "Al-Qur'an" muncul di ~32% progres sticky section.
-    await page.evaluate(() => {
-      const section = document.querySelector("section");
-      if (section) window.scrollTo(0, (section.scrollHeight - window.innerHeight) * 0.32);
-    });
-    const chapter = page.getByRole("heading", { name: "Membaca dengan tenang, tanpa gangguan." });
-    await expect
-      .poll(async () => Number(await chapter.evaluate((el) => getComputedStyle(el.closest("article") ?? el).opacity)), { timeout: 10_000 })
-      .toBeGreaterThan(0.6);
-    // Hero tidak boleh bertumpuk dengan kartu bab: disembunyikan sepenuhnya (bukan sekadar memudar).
-    await expect(page.getByRole("heading", { level: 1, name: /Your Spiritual Journey/ })).toBeHidden();
-    // Gulir kembali ke atas: hero tampil lagi dan bab disembunyikan (tidak ada tumpang tindih).
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(page.getByRole("heading", { level: 1, name: /Your Spiritual Journey/ })).toBeVisible();
-    await expect(chapter).toBeHidden();
+    // Interaksi panel Jadwal Sholat, Kiblat 3D, dan Atmosfer
+    await page.getByRole("button", { name: "Jadwal Sholat" }).first().click();
+    await expect(page.getByRole("complementary", { name: /Jadwal sholat lokal/i })).toBeVisible();
+
+    await page.getByRole("button", { name: "Kiblat 3D" }).first().click();
+    await expect(page.getByRole("complementary", { name: /Visualisasi Kiblat 3D/i })).toBeVisible();
+    await expect(page.getByText(/295\.15°/)).toBeVisible();
+
+    await page.getByRole("button", { name: "Atmosfer" }).first().click();
+    await expect(page.getByRole("complementary", { name: /Kontrol atmosfer/i })).toBeVisible();
+    await page.getByRole("button", { name: "Golden Hour" }).click();
+    await expectNoHorizontalOverflow(page);
   });
 
-  test("Start Reading Quran mewajibkan login dan kembali ke tujuan", async ({ page }) => {
-    // Menguji pengalihan auth, bukan 3D: tanpa render WebGL agar tidak bergantung pada beban CPU runner.
+  test("tautan Baca Al-Qur'an mewajibkan login dan kembali ke tujuan", async ({ page }) => {
     await page.goto("/?3d=off");
-    await page.getByRole("link", { name: /Start Reading Quran/ }).click();
+    await page.getByRole("link", { name: /Baca Al-Qur'an/ }).click();
     await expect(page).toHaveURL(/\/login\?next=%2Fquran/);
     await page.getByLabel("Email").fill("demo@nur.local");
     await page.getByLabel("Kata sandi", { exact: true }).fill("demo12345");
@@ -47,7 +43,7 @@ test.describe("Landing immersive", () => {
     await expect(page.getByTestId("hero-fallback")).toBeVisible();
     await expect(page.locator("canvas")).toHaveCount(0);
     await page.waitForLoadState("networkidle");
-    expect(scripts.filter((u) => /\/assets\/(three|r3f)-/.test(u))).toEqual([]);
+    expect(scripts.filter((u) => /\/assets\/(three|r3f|MosqueSimulatorScene)-/.test(u))).toEqual([]);
   });
 
   test("scene 3D dimuat lazy saat WebGL tersedia", async ({ page }) => {
@@ -57,7 +53,7 @@ test.describe("Landing immersive", () => {
     await expect(page.locator("canvas").first()).toBeVisible({ timeout: 15_000 });
   });
 
-  test("reduced motion tetap menampilkan konten", async ({ page }) => {
+  test("reduced motion tetap menampilkan simulator dengan mulus", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

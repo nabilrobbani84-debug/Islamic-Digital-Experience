@@ -6,6 +6,7 @@ import {
   Compass,
   Hand,
   House,
+  Landmark,
   Library,
   ScrollText,
   Sparkles,
@@ -22,6 +23,7 @@ export interface NavItem {
 }
 
 export const PRIMARY_NAV: NavItem[] = [
+  { to: "/simulator", label: "Simulator", icon: Landmark, description: "Interior masjid 3D interaktif", keywords: ["masjid", "simulator", "3d", "atmosfer"] },
   { to: "/dashboard", label: "Home", icon: House, description: "Ringkasan ibadah harian", keywords: ["beranda", "dashboard"] },
   { to: "/quran", label: "Al-Qur'an", icon: BookOpen, description: "Baca, dengar, dan tandai ayat", keywords: ["quran", "surah", "ayat", "mushaf"] },
   { to: "/prayer", label: "Prayer", icon: Clock, description: "Jadwal dan pengingat sholat", keywords: ["sholat", "salat", "adzan", "jadwal"] },
@@ -41,9 +43,9 @@ export const DHIKR_NAV: NavItem = { to: "/dhikr", label: "Dhikr", icon: Sparkles
 export const KNOWLEDGE_GROUP = { label: "Knowledge", icon: Library } as const;
 
 export const MOBILE_NAV: NavItem[] = [
-  PRIMARY_NAV[0]!,
   PRIMARY_NAV[1]!,
   PRIMARY_NAV[2]!,
+  PRIMARY_NAV[3]!,
   DHIKR_NAV,
 ];
 

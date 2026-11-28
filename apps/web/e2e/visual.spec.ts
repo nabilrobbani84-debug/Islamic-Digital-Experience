@@ -49,7 +49,7 @@ for (const vp of [
   test.describe(`visual @ ${vp.name}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height }, hasTouch: vp.name === "mobile" });
 
-    test("landing 3D: hero, bab sticky scroll, portal modul", async ({ page }, info) => {
+    test("simulator masjid 3D: siang, senja, malam, dan kiblat", async ({ page }, info) => {
       test.skip(info.project.name !== "desktop");
       test.setTimeout(90_000);
       await page.goto("/");
@@ -57,21 +57,18 @@ for (const vp of [
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       if (mode === "3d") {
         await expect(page.locator("canvas").first()).toBeVisible({ timeout: 20_000 });
-        await page.waitForTimeout(4500); // animasi pembukaan kamera ±3,2 dtk
+        await page.waitForTimeout(2500);
         expect(await canvasHasPixels(page), "canvas 3D harus berisi piksel yang tergambar").toBe(true);
       }
-      await page.screenshot({ path: `${DIR}/landing-hero-${vp.name}.png` });
+      await page.screenshot({ path: `${DIR}/simulator-day-${vp.name}.png` });
 
-      await page.evaluate(() => {
-        const s = document.querySelector("section");
-        if (s) window.scrollTo(0, (s.scrollHeight - window.innerHeight) * 0.34);
-      });
-      await page.waitForTimeout(2500);
-      await page.screenshot({ path: `${DIR}/landing-chapter-${vp.name}.png` });
+      await page.getByRole("button", { name: /Maghrib/ }).click();
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: `${DIR}/simulator-maghrib-${vp.name}.png` });
 
-      await page.locator("#modules").scrollIntoViewIfNeeded();
-      await page.waitForTimeout(1800);
-      await page.screenshot({ path: `${DIR}/landing-modules-${vp.name}.png` });
+      await page.getByRole("button", { name: /Isya/ }).click();
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: `${DIR}/simulator-isha-${vp.name}.png` });
     });
 
     test("halaman aplikasi: dashboard, kiblat, zakat", async ({ page }, info) => {
